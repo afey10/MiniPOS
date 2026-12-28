@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Live demo — MiniKart POS</title>
+<meta name="description" content="Try MiniKart point of sale in your browser: ring up sales, hold orders, apply discounts, void with manager approval and watch the dashboard and stock update. Sample data, nothing to install." />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="../assets/favicon.png" />
+<script>
+  /* Apply the saved theme before first paint (no flash). */
+  try { var t = localStorage.getItem("mk-demo-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+<link rel="stylesheet" href="demo.css" />
+</head>
+<body>
+  <div class="demo-banner" role="region" aria-label="Demo controls">
+    <div class="left">
+      <span class="demo-pill">Demo</span>
+      <span class="note">Sample café data · runs only in your browser · nothing is saved to a server</span>
+    </div>
+    <div class="right">
+      <span class="role-switch" role="group" aria-label="View as">
+        <button type="button" data-action="role" data-role="manager" aria-pressed="true">Manager</button>
+        <button type="button" data-action="role" data-role="cashier" aria-pressed="false">Cashier</button>
+      </span>
+      <button type="button" class="link" data-action="reset-demo" title="Reset the demo to its starting data"><span data-icon="refresh-ccw" class="hide-sm-icon"></span><span class="hide-sm">Reset</span></button>
+      <a href="../index.html" class="hide-sm"><span data-icon="arrow-left"></span>Website</a>
+      <a href="../contact.html" class="cta">Get MiniKart</a>
+    </div>
+  </div>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="App navigation">
+      <div class="brand">
+        <img src="../assets/logo-mark.png" alt="" width="36" height="36" />
+        <div><p class="name">MiniKart Demo Café</p><p class="sub">Point of Sale</p></div>
+      </div>
+      <nav id="side-nav"></nav>
+      <div id="guide-dock"></div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="who">
+          <div><p class="biz">MiniKart Demo Café</p><p class="clock" id="clock"></p></div>
+        </div>
+        <div class="tools">
+          <span class="badge badge-outline hide-sm" id="role-badge">Manager</span>
+          <button type="button" class="btn btn-ghost btn-icon" data-action="theme" aria-label="Toggle light / dark theme" id="theme-btn"></button>
+          <span class="btn btn-outline btn-sm" style="cursor:default" id="user-chip"></span>
+        </div>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="App navigation"></nav>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog class="modal" id="modal"></dialog>
+  <div id="guide-root"></div>
+
+  <noscript><p style="padding:24px">The MiniKart demo needs JavaScript. <a href="../index.html">Back to the website</a></p></noscript>
+
+  <script src="icons.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

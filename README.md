@@ -27,6 +27,36 @@ everything normally.
 `data-reveal="words"` on a heading for the word-by-word rise, or `data-reveal="media"` on a
 screenshot box (with the image inside `<span class="wipe">`) for the curtain wipe.
 
+## Live demo (`demo/`)
+
+`demo/index.html` is a clickable copy of the MiniKart app that runs entirely in the visitor's
+browser — linked from the nav ("Live demo"), the home-page hero, the product tour, every CTA band
+and the footer. It recreates the real app's look (same colours, icons and layout, dark/light
+theme) and its core flows using a fictional café, **MiniKart Demo Café**:
+
+- **POS** — categories, search, barcode entry (try `4791234500012`), cart with per-item notes and
+  discounts, whole-order discount, hold/resume, cash/card/bank/mobile payments with change, and a
+  printable receipt. Keyboard shortcuts F2/F4/F6/F8 work like the real app. Stock limits are
+  enforced (sold-out items are disabled).
+- **Dashboard** — today/week/month stats and 7-day charts that update as you sell.
+- **Orders** — filterable history, order detail, receipt reprint, and the **void approval flow**:
+  switch to *Cashier* in the demo bar to request a void, then to *Manager* to approve it (stock is
+  returned automatically).
+- **Inventory** — stock levels, low/out-of-stock alerts, stock adjustments with a required reason,
+  and a movement log.
+- **Reports** — sales, products, categories, payments and inventory for any date range, with CSV
+  export.
+- Screens not in the demo (Products, Purchases, Settings, …) are listed in the menu under "In the full
+  version" and point visitors to the contact page.
+
+A small "Try this" checklist guides first-time visitors and ticks itself off as they go. Nothing
+is sent anywhere: sample data lives in the visitor's own browser (localStorage), refreshes each day
+so "today" always looks live, and the **Reset** button restores it. The cart maths is a straight
+port of the app's `lib/pos/cart-math.ts`, so totals, discounts and change match the real product.
+
+Files: `demo/index.html`, `demo/demo.css`, `demo/demo.js`, `demo/icons.js` (Lucide icons, the same
+set and version the app uses — ISC licence). Still no build step.
+
 ## Before you publish this
 
 1. The contact form now sends to `info@minikart.com` (set in `assets/script.js`, and shown as the listed email in `contact.html`). If that's not the right inbox, update it in both places.
@@ -43,7 +73,7 @@ screenshot box (with the image inside `<span class="wipe">`) for the curtain wip
 ## How to publish it (same GitHub + Vercel workflow you already used)
 
 1. Go to https://github.com/new and create a **new, separate** repository (for example `minikart-website`). Don't upload this into your existing POS app repo — this is a different project.
-2. On the new repo's page, click **Add file → Upload files**, then drag in every file and folder from this zip (`index.html`, `features.html`, `pricing.html`, `contact.html`, `README.md`, and the whole `assets` folder), keeping the same folder structure.
+2. On the new repo's page, click **Add file → Upload files**, then drag in every file and folder from this zip (`index.html`, `features.html`, `pricing.html`, `contact.html`, `README.md`, and the whole `assets` and `demo` folders), keeping the same folder structure.
 3. Commit the upload.
 4. Go to https://vercel.com, click **Add New → Project**, and import that new GitHub repository.
 5. Leave all the build settings as default (this site has no framework/build step — Vercel will serve the files as-is) and click **Deploy**.
